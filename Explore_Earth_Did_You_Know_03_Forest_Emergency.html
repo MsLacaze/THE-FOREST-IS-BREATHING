@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore Earth | Forest Emergency</title>
+<style>
+:root{--ink:#18251e;--paper:#f3f0e6;--moss:#496b43;--leaf:#8caf69;--sun:#e7b84f;--rust:#bd6947;--blue:#6d9da0;--line:#d8d5c8}
+*{box-sizing:border-box}body{margin:0;background:#18251e;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button{font:inherit;cursor:pointer}.shell{max-width:1120px;margin:auto;background:var(--paper);min-height:100vh;overflow:hidden}
+.top{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#526052}
+.brand{font-weight:900;color:#243b2b}.hero{padding:58px 7% 50px;background:linear-gradient(110deg,rgba(18,38,27,.92),rgba(28,59,39,.72)),url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff}
+.kicker{color:#d5bd75;letter-spacing:3px;font-size:12px;font-weight:bold}.hero h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,82px);line-height:.96;max-width:780px;margin:18px 0}.hero p{font-size:18px;line-height:1.6;max-width:650px;color:#e4e9df}.hero strong{color:#f4d982}
+.missionbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.tag{border:1px solid #ffffff66;padding:9px 13px;border-radius:30px;font-size:12px;letter-spacing:1px}
+main{padding:35px 5% 60px}.intro{display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;margin-bottom:30px}.intro h2{font: bold 30px Georgia,serif;margin:0 0 10px}.intro p{line-height:1.6;color:#526052;margin:0}.brief{background:#e4e8d9;border-left:4px solid var(--moss);padding:18px 20px;line-height:1.5;font-size:14px}
+.stage{background:#fff;border:1px solid var(--line);margin:24px 0;padding:25px;border-radius:5px}.stagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.stagehead h2{font: bold 25px Georgia,serif;margin:0}.num{font-size:11px;letter-spacing:2px;color:var(--moss);font-weight:bold}.stage p{line-height:1.55;color:#59665a}.gamegrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.forestboard{position:relative;min-height:270px;border-radius:4px;overflow:hidden;background:linear-gradient(#c4d4c1 0 44%,#829a65 44% 67%,#526b43 67%);padding:18px;display:flex;align-items:end;justify-content:space-around}
+.tree{border:0;background:transparent;position:relative;width:24%;height:220px;padding:0;display:flex;align-items:end;justify-content:center}
+.trunk{width:22px;height:105px;background:#75563c;border-radius:8px 8px 0 0;position:absolute;bottom:0}.crown{position:absolute;bottom:75px;width:100px;height:105px;border-radius:50% 50% 44% 44%;background:#47784a;box-shadow:inset -12px -9px #315f3a;transition:.2s}
+.tree:nth-child(2) .crown{background:#658b4e;width:115px;height:130px}.tree:nth-child(3) .crown{background:#3d7048;width:94px;height:110px}.tree:nth-child(4) .crown{background:#78964e;width:105px;height:120px}
+.tree small{position:absolute;bottom:7px;background:#fff;padding:4px 7px;border-radius:10px;font-size:10px;z-index:2}.tree.selected .crown{outline:5px solid var(--sun);outline-offset:3px}.tree.inspected small{background:#e5edda;color:#25452d}.tree span{display:block}.readout .choice{min-height:0;padding:9px 12px;font-size:13px}.readout .choice.selected{border:2px solid var(--moss);background:#e7ecdf}[hidden]{display:none!important}
+.tree.thirsty .crown{filter:saturate(.35) brightness(.83);transform:rotate(5deg) scale(.92)}
+.readout{background:#f1f2e9;padding:18px;min-height:250px}.readout h3{font: bold 22px Georgia,serif;margin:0 0 9px}.readout p{font-size:14px}.clue{display:inline-block;background:#e4e8d9;color:#314d32;padding:7px 10px;font-size:12px;margin:4px 4px 4px 0;border-radius:3px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.btn{border:0;background:#355c3b;color:#fff;padding:12px 17px;border-radius:3px;font-weight:bold}.btn.alt{background:#e5e8dc;color:#29422f;border:1px solid #c9d1c0}.btn:disabled{opacity:.45;cursor:not-allowed}
+.feedback{margin-top:13px;padding:12px 14px;background:#f8f1d9;border-left:4px solid var(--sun);font-size:14px;line-height:1.5;display:none}.feedback.show{display:block}
+.forecast{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.weather{padding:13px;background:#f1f2e9;border:2px solid transparent;text-align:left;min-height:108px}.weather.selected{border-color:var(--moss);background:#e6ecdf}.weather b{display:block;margin-bottom:6px}.weather span{font-size:12px;color:#59665a;line-height:1.4;display:block}
+.gaugewrap{background:#253b2c;color:#fff;padding:20px;border-radius:4px}.gaugewrap h3{font:22px Georgia,serif;margin:0 0 12px}.gauge{height:14px;background:#53695b;border-radius:20px;overflow:hidden;margin:10px 0}.gauge>div{height:100%;width:50%;background:#e3bd60;transition:width .3s}.statline{display:flex;justify-content:space-between;font-size:12px;color:#d9e3d7}
+.choicegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choice{border:1px solid var(--line);background:#f7f6ef;padding:15px;text-align:left;min-height:110px}.choice.selected{border:2px solid var(--moss);background:#e7ecdf}.choice b{display:block;margin-bottom:7px}.choice span{font-size:13px;line-height:1.4;color:#59665a}
+.puzzle{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.route{background:#edf0e7;padding:18px}.route h3{margin:0 0 12px;font:21px Georgia,serif}.slots{display:grid;gap:8px}.slot{min-height:48px;border:2px dashed #aeb9a5;background:#fff;padding:12px;font-size:13px;color:#657164}.slot.filled{border-style:solid;border-color:#64815c;color:#263c2a}.tokens{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.token{padding:10px 12px;background:#355c3b;color:#fff;border:0;border-radius:3px;font-size:13px}.token.used{opacity:.3}.route .hint{font-size:12px;color:#5f6b5e}.final{background:#263d2d;color:#fff;padding:26px;border-radius:4px}.final h2{font:30px Georgia,serif;margin:0 0 8px}.final p{color:#dce6d9}.final textarea{width:100%;min-height:95px;padding:12px;font:15px Arial;border:0;border-radius:3px;resize:vertical}.footer{padding:20px 5%;font-size:11px;color:#657064;border-top:1px solid var(--line);line-height:1.5}
+@media(max-width:720px){.intro,.gamegrid,.puzzle{grid-template-columns:1fr}.forecast{grid-template-columns:1fr 1fr}.choicegrid{grid-template-columns:1fr}.stage{padding:17px}.tree{width:23%}.tree small{font-size:8px}.hero{padding:45px 7%}}
+</style>
+</head>
+<body><div class="shell">
+<header class="top"><div class="brand">EXPLORE EARTH</div><div>Field mission 03 &nbsp; / &nbsp; Life on Earth</div></header>
+<section class="hero"><div class="kicker">FIELD MISSION 03 · PLANT SURVIVAL</div><h1>THE FOREST<br>IS LOSING WATER.</h1><p>It hasn't rained for weeks. The forest is heating up. Your job is to work out how trees move water — and help a patch of native bush survive a brutal dry spell.</p><div class="missionbar"><span class="tag">⏱ 10–15 MIN</span><span class="tag">🌿 AOTEAROA FIELD TEAM</span><span class="tag">MISSION: KEEP THE FOREST ALIVE</span></div></section>
+<main>
+<div class="intro"><div><h2>Your mission briefing</h2><p>Plants absorb water through their roots, move it through xylem vessels and release water vapour through tiny pores in their leaves called <b>stomata</b>. This process is <b>transpiration</b>. It helps move water through a plant — but it also means plants can lose water, especially in hot, dry or windy conditions.</p></div><aside class="brief"><b>FIELD RULE</b><br>You're not trying to stop transpiration completely. Plants need gas exchange too. Your challenge is to understand when water loss becomes a problem.</aside></div>
+
+<section class="stage" id="stage1"><div class="stagehead"><div><div class="num">01 / TRIAGE THE FOREST</div><h2>Which tree needs help?</h2></div><div class="num">INSPECT ALL FOUR</div></div><p>Click each tree to inspect its field notes. Once you have examined all four, choose the tree showing the strongest signs of water stress.</p>
+<div class="gamegrid"><div class="forestboard" aria-label="Illustrated patch of native forest with four selectable trees">
+<button class="tree" data-tree="0" type="button" aria-label="Inspect mānuka"><span class="crown"></span><span class="trunk"></span><small>MĀNUKA</small></button>
+<button class="tree" data-tree="1" type="button" aria-label="Inspect kānuka"><span class="crown"></span><span class="trunk"></span><small>KĀNUKA</small></button>
+<button class="tree" data-tree="2" type="button" aria-label="Inspect pōhutukawa"><span class="crown"></span><span class="trunk"></span><small>PŌHUTUKAWA</small></button>
+<button class="tree" data-tree="3" type="button" aria-label="Inspect harakeke"><span class="crown"></span><span class="trunk"></span><small>HARAKEKE</small></button></div>
+<div class="readout" aria-live="polite"><div class="num">FIELD NOTES <span id="inspectionCount">0 / 4 inspected</span></div><h3 id="treeTitle">Choose a tree to inspect</h3><p id="treeText">Click each tree in the forest to reveal its clues. You need to inspect all four before making your decision.</p><div id="treeClues"></div><div class="actions" id="treeChoices" hidden><button class="choice" type="button" data-answer="0">Mānuka</button><button class="choice" type="button" data-answer="1">Kānuka</button><button class="choice" type="button" data-answer="2">Pōhutukawa</button><button class="choice" type="button" data-answer="3">Harakeke</button></div><div class="actions"><button class="btn" id="stressBtn" disabled>Check my decision</button></div><div class="feedback" id="treeFeedback"></div></div></div></section>
+
+<section class="stage" id="stage2"><div class="stagehead"><div><div class="num">02 / WEATHER CONTROL</div><h2>Beat the heat</h2></div><div class="num">RUN THE FORECAST</div></div><p>Change the weather conditions and predict how quickly a plant may lose water through transpiration. Select a forecast, then run the simulation.</p>
+<div class="forecast" id="forecasts">
+<button class="weather selected" data-weather="0"><b>🌤 Mild morning</b><span>Gentle sunlight · still air · humid</span></button>
+<button class="weather" data-weather="1"><b>☀️ Heatwave</b><span>Intense sunlight · warm air · dry</span></button>
+<button class="weather" data-weather="2"><b>💨 Hot nor'wester</b><span>Strong wind · hot air · dry</span></button>
+<button class="weather" data-weather="3"><b>🌫 Humid afternoon</b><span>Warm · still air · very humid</span></button>
+</div><div class="gamegrid" style="margin-top:16px"><div class="gaugewrap"><h3>Estimated transpiration rate</h3><div class="statline"><span>LOW WATER LOSS</span><span>HIGH WATER LOSS</span></div><div class="gauge"><div id="rateBar"></div></div><div id="rateLabel">Select RUN FORECAST to see the result.</div></div><div class="readout"><h3 id="weatherTitle">Mild morning</h3><p id="weatherExplain">What do you predict? In humid air, water vapour leaves the leaf more slowly because the air already contains a lot of moisture.</p><div class="actions"><button class="btn" id="runWeather">Run forecast</button><button class="btn alt" id="resetWeather">Reset</button></div><div class="feedback" id="weatherFeedback"></div></div></div></section>
+
+<section class="stage" id="stage3"><div class="stagehead"><div><div class="num">03 / EMERGENCY RESPONSE</div><h2>Make the call</h2></div><div class="num">YOU ARE THE FIELD ECOLOGIST</div></div><p>A restoration team has one afternoon to help a young native planting survive the next dry week. Choose the action that best reduces water stress without damaging the ecosystem.</p>
+<div class="choicegrid" id="responses">
+<button class="choice" data-choice="0"><b>💧 Water deeply at the roots</b><span>Give the soil a thorough soak so water can reach the root zone.</span></button>
+<button class="choice" data-choice="1"><b>✂️ Remove most of the leaves</b><span>Reduce the surface area that can lose water.</span></button>
+<button class="choice" data-choice="2"><b>🧪 Add fertiliser immediately</b><span>Try to make the plants grow faster before the dry spell.</span></button>
+</div><div class="actions"><button class="btn" id="checkResponse" disabled>Submit field decision</button></div><div class="feedback" id="responseFeedback"></div></section>
+
+<section class="stage"><div class="stagehead"><div><div class="num">04 / UNLOCK THE SCIENCE</div><h2>Build the water route</h2></div><div class="num">PUT THE JOURNEY IN ORDER</div></div><p>Drag the stages into the correct order — or tap a stage, then tap a numbered space. Show how water travels through a plant during transpiration.</p>
+<div class="puzzle"><div class="route"><h3>Water journey</h3><div class="slots" id="slots"><div class="slot" data-slot="0">1. Tap or drop the first stage here</div><div class="slot" data-slot="1">2. Tap or drop the second stage here</div><div class="slot" data-slot="2">3. Tap or drop the third stage here</div><div class="slot" data-slot="3">4. Tap or drop the final stage here</div></div><div class="actions"><button class="btn" id="checkRoute">Check my route</button><button class="btn alt" id="resetRoute">Start again</button></div><div class="feedback" id="routeFeedback"></div></div>
+<div class="route"><h3>Stage cards</h3><p class="hint">Select a card, then choose its position in the journey. Cards can also be dragged.</p><div class="tokens" id="tokens"></div><p class="hint" id="selectedToken">No card selected.</p></div></div></section>
+
+<section class="final"><div class="kicker">MISSION DEBRIEF</div><h2>So, how is the forest breathing?</h2><p>Explain how transpiration moves water through a plant, and why a hot, dry, windy day can make it harder for plants to maintain their water balance.</p><textarea id="debrief" placeholder="Use these words if they help: roots · xylem · leaves · stomata · water vapour · transpiration"></textarea><div class="actions"><button class="btn" id="revealDebrief" style="background:#d7b65f;color:#1e3024">Reveal a science checkpoint</button></div><div class="feedback" id="debriefFeedback"></div></section>
+</main><footer class="footer">SCIENCE NOTE: The weather simulation is a simplified model of the factors that influence transpiration, not a measured prediction for a particular species. Real plants also regulate stomata and respond differently depending on species, soil, season and water stress. Native plant examples are used as a local Aotearoa context.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const treeData=[
+{title:"Mānuka",text:"The leaves are slightly curled, but the soil beneath the plant is still damp. Some water is available to the roots.",clues:["Soil: damp","Leaves: slightly curled","New growth: present"]},
+{title:"Kānuka",text:"The leaves are drooping and the topsoil is dusty and dry. The plant is losing water faster than it can replace it.",clues:["Soil: very dry","Leaves: drooping","New growth: wilting"]},
+{title:"Pōhutukawa",text:"The leaves look firm and healthy. The soil is cool and there is leaf litter around the roots.",clues:["Soil: cool","Leaves: firm","Ground: leaf litter"]},
+{title:"Harakeke",text:"A few older leaves are dry at the tips, but the central leaves remain upright and green.",clues:["Soil: slightly dry","Older leaves: dry tips","Centre: upright"]}
+];
+let inspected=new Set(), answerTree=null;
+document.querySelectorAll(".tree").forEach(btn=>btn.addEventListener("click",()=>{
+ const i=Number(btn.dataset.tree),d=treeData[i];inspected.add(i);
+ btn.classList.add("inspected");btn.classList.add("selected");
+ $("inspectionCount").textContent=inspected.size+" / 4 inspected";
+ $("treeTitle").textContent=d.title;$("treeText").textContent=d.text;
+ $("treeClues").innerHTML=d.clues.map(c=>`<span class="clue">${c}</span>`).join("");
+ $("treeFeedback").className="feedback";
+ if(inspected.size===4){$("treeChoices").hidden=false;$("stressBtn").disabled=false;$("treeText").textContent+=" You have inspected all four trees. Now choose the one showing the strongest signs of water stress.";}
+}));
+document.querySelectorAll("[data-answer]").forEach(btn=>btn.addEventListener("click",()=>{
+ answerTree=Number(btn.dataset.answer);
+ document.querySelectorAll("[data-answer]").forEach(x=>x.classList.toggle("selected",x===btn));
+}));
+$("stressBtn").addEventListener("click",()=>{
+ $("treeFeedback").className="feedback show";
+ if(answerTree===null){$("treeFeedback").textContent="Choose the tree you think is most stressed first.";return;}
+ $("treeFeedback").textContent=answerTree===1?"Correct. Kānuka shows the strongest signs of water stress: very dry soil, drooping leaves and wilting new growth. The plant may be losing water faster than its roots can replace it.":"Not quite. Compare the clues for all four trees. The strongest evidence is the combination of very dry soil, drooping leaves and wilting new growth. Have another look and try again.";
+});
+const weatherData=[
+{title:"Mild morning",rate:28,label:"LOW–MODERATE",explain:"Gentle light, still air and humid conditions mean the water-vapour gradient between the leaf and air is relatively small.",feedback:"A relatively gentle day. Transpiration still happens, but the conditions do not strongly increase water loss."},
+{title:"Heatwave",rate:78,label:"HIGH",explain:"Strong sunlight can warm leaves and increase evaporation from moist leaf surfaces. Dry air can increase the gradient for water vapour to diffuse out.",feedback:"High potential water loss. Plants may partly close their stomata if water stress becomes severe, which reduces transpiration but also limits carbon dioxide uptake."},
+{title:"Hot nor'wester",rate:94,label:"VERY HIGH",explain:"Warm, dry, moving air removes the humid boundary layer around leaves. This can maintain a steep water-vapour gradient and increase water loss.",feedback:"These conditions can drive very high water loss. Wind can remove moist air from around leaves, so the water-vapour gradient is maintained."},
+{title:"Humid afternoon",rate:38,label:"LOW–MODERATE",explain:"The air contains a lot of water vapour, so the difference between the moist air inside the leaf and the outside air is smaller.",feedback:"High humidity generally slows transpiration because the water-vapour gradient is reduced."}
+];let weatherSelected=0;
+document.querySelectorAll(".weather").forEach(b=>b.addEventListener("click",()=>{weatherSelected=+b.dataset.weather;document.querySelectorAll(".weather").forEach(x=>x.classList.toggle("selected",x===b));$("weatherTitle").textContent=weatherData[weatherSelected].title;$("weatherExplain").textContent=weatherData[weatherSelected].explain;$("weatherFeedback").className="feedback";$("rateBar").style.width="0%";$("rateLabel").textContent="Forecast not yet run.";}));
+$("runWeather").addEventListener("click",()=>{let d=weatherData[weatherSelected];$("rateBar").style.width=d.rate+"%";$("rateLabel").textContent=d.label+" · conceptual model";$("weatherFeedback").textContent=d.feedback;$("weatherFeedback").className="feedback show";});
+$("resetWeather").addEventListener("click",()=>{weatherSelected=0;document.querySelectorAll(".weather").forEach((x,i)=>x.classList.toggle("selected",i===0));$("rateBar").style.width="0%";$("rateLabel").textContent="Select RUN FORECAST to see the result.";$("weatherTitle").textContent=weatherData[0].title;$("weatherExplain").textContent=weatherData[0].explain;$("weatherFeedback").className="feedback";});
+let responseChoice=null;
+document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>{responseChoice=+b.dataset.choice;document.querySelectorAll(".choice").forEach(x=>x.classList.toggle("selected",x===b));$("checkResponse").disabled=false;}));
+$("checkResponse").addEventListener("click",()=>{$("responseFeedback").className="feedback show";$("responseFeedback").textContent=responseChoice===0?"Good field decision. Watering deeply at the root zone makes water available where it can be absorbed. A layer of suitable mulch can also reduce evaporation from the soil.":"That action is unlikely to be the best first response. Removing leaves can reduce water loss, but it also removes photosynthetic surface and can harm the plant. Fertiliser does not solve a water shortage. Prioritise water reaching the roots.";});
+const stages=["Water is absorbed from the soil by root hair cells.","Water moves upwards through xylem vessels in the roots and stem.","Water evaporates from moist cells inside the leaf.","Water vapour diffuses out through open stomata."];
+const shuffled=[2,0,3,1];let route=[null,null,null,null],active=null;
+function renderRoute(){
+ $("tokens").innerHTML="";shuffled.forEach(i=>{let b=document.createElement("button");b.className="token"+(route.includes(i)?" used":"");b.textContent=stages[i];b.draggable=!route.includes(i);b.disabled=route.includes(i);b.addEventListener("click",()=>{active=i;$("selectedToken").textContent="Selected: "+stages[i]+" — now choose a numbered space.";});b.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",String(i)));$("tokens").appendChild(b);});
+ document.querySelectorAll(".slot").forEach((s,i)=>{s.textContent=(i+1)+". "+(route[i]===null?"Tap or drop a stage here":stages[route[i]]);s.classList.toggle("filled",route[i]!==null);});
+}
+document.querySelectorAll(".slot").forEach((s,i)=>{s.addEventListener("click",()=>{if(active!==null){route=route.map(x=>x===active?null:x);route[i]=active;active=null;$("selectedToken").textContent="Stage placed. Select another card.";renderRoute();}});s.addEventListener("dragover",e=>e.preventDefault());s.addEventListener("drop",e=>{e.preventDefault();let v=+e.dataTransfer.getData("text/plain");route=route.map(x=>x===v?null:x);route[i]=v;renderRoute();});});
+$("checkRoute").addEventListener("click",()=>{let ok=route.every((v,i)=>v===i);$("routeFeedback").textContent=ok?"Excellent. Water enters through the roots, travels up the xylem, evaporates inside the leaf and diffuses out through the stomata.":"Not quite. Think about the journey from the soil upwards: absorption first, transport through xylem, evaporation inside the leaf, then diffusion out through stomata.";$("routeFeedback").className="feedback show";});
+$("resetRoute").addEventListener("click",()=>{route=[null,null,null,null];active=null;$("selectedToken").textContent="No card selected.";$("routeFeedback").className="feedback";renderRoute();});
+renderRoute();
+$("revealDebrief").addEventListener("click",()=>{$("debriefFeedback").textContent="Science checkpoint: Transpiration is the loss of water vapour from a plant, mainly through stomata in its leaves. Water is absorbed by roots, moves through xylem and evaporates from leaf cells before diffusing out. Hot, dry and windy conditions can increase the rate of water loss. Plants can regulate stomata, so the response is not always a simple one-way increase.";$("debriefFeedback").className="feedback show";});
+</script></body></html>
